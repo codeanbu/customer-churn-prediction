@@ -6,6 +6,14 @@ A telecom analyst can assess a single account, sort and filter a portfolio, or e
 
 Based on the [Customer Churn Prediction System project statement](https://docs.google.com/document/d/1rwubdjpiG43OkStc1WYICHRu-o5E-19azU7Haa-YIlI/edit?usp=sharing). The [requirements checklist](reports/checklist.md) maps each requirement to local evidence and lists the remaining public checks.
 
+## Live demo
+
+[Open Streamlit](https://codeanbu-churn.onrender.com) | [FastAPI docs](https://codeanbu-churn-api.onrender.com/docs) | [API health](https://codeanbu-churn-api.onrender.com/health) | [Sample CSV](sample.csv)
+
+Both services run on [Render Free](https://render.com/docs/free) and can sleep independently after 15 minutes of inactivity. Open API health first and wait for `ok`. If the app is waking up, allow about a minute before retrying.
+
+Use the two demo accounts only. The API logs submitted account fields and predictions. In **Portfolio**, upload the sample CSV and select **Score portfolio**. Expect 9945-PSVIP at 1.47% (Low, No) and 2325-NBPZG at 72.35% (Medium, Yes).
+
 ## Run on Windows
 
 Use Python 3.11 and PowerShell in the repository root. For a fresh checkout, create the environment once.
@@ -65,7 +73,7 @@ Open [MLflow model training runs](http://127.0.0.1:5000/#/experiments/1/runs?sta
 
 ## Local verification and credits
 
-Run `.venv\Scripts\python.exe -m pytest -q` from the project root. The [workflow](.github/workflows/ci.yml) runs pytest on pushes and pull requests. See the [GitHub Actions runs](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml) for the latest test results. Public hosting is pending.
+Run `.venv\Scripts\python.exe -m pytest -q` from the project root. The [workflow](.github/workflows/ci.yml) runs pytest on pushes and pull requests. See the [GitHub Actions runs](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml) for the latest test results.
 
 The project uses pandas, scikit-learn, XGBoost, joblib, MLflow, FastAPI, Pydantic, Uvicorn, Streamlit, Altair, Requests and pytest. The original project supplied the model, schema, training logic and Retention Workspace design. OpenAI Codex assisted with interface revisions, verification and review materials. No third-party tutorial code was copied in this revision.
 
