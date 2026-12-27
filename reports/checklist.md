@@ -20,8 +20,8 @@ The [Customer Churn Prediction System project statement](https://docs.google.com
 ## Remaining steps in order
 
 - [x] **Docker** — Verified the build, both containers, /health, /docs, sample scores, full CSV export and drivers. See the [local commands](../README.md#run-locally-with-docker).
-- [ ] **GitHub** — Confirm the destination and dataset redistribution terms. Review the staged files, confirm the dataset retrieval instructions and publish only with approval.
-- [ ] **CI** — Confirm the actual push run passes on Python 3.11. Resolve any runner issues and add the real repository workflow badge to the README. Verify the badge and README links on GitHub.
+- [x] **GitHub** - Published the [repository](https://github.com/codeanbu/customer-churn-prediction) with the saved model and sample CSV. The README explains how to obtain the full dataset.
+- [x] **CI** - [Python 3.11 tests passed on GitHub Actions](https://github.com/codeanbu/customer-churn-prediction/actions/runs/52085612412). The README badge tracks the main branch.
 - [ ] **Free hosting** — Publish the API and UI on Hugging Face Spaces or Render using the same artifact version. Set CHURN_API_URL to the HTTPS API origin. Verify public /health, /docs, valid and invalid predictions, batch export and chart. Use demo data, restrict log access and check service logs.
 - [ ] **Demo** — Record 3–5 minutes on the public services using the script. Verify audio, readability, runtime and link access in a signed-out browser.
 - [ ] **Submission** — Check all links and credits. Submit repository, live app, API docs, video and case study by 28 December 2026. Include the PPT, report, architecture, experiment evidence, source and setup instructions. Prepare to explain the system on Demo Day.

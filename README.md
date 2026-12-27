@@ -1,5 +1,7 @@
 # Retention Workspace
 
+[![CI](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml)
+
 A telecom analyst can assess a single account, sort and filter a portfolio, or explore the ten inputs the churn model relies on most. The app uses one saved XGBoost pipeline through FastAPI. On 1,057 held-out accounts, it identified 203 of 281 customers who churned. Of 364 alerts, 161 were false alarms.
 
 Based on the [Customer Churn Prediction System project statement](https://docs.google.com/document/d/1rwubdjpiG43OkStc1WYICHRu-o5E-19azU7Haa-YIlI/edit?usp=sharing). The [requirements checklist](reports/checklist.md) maps each requirement to local evidence and lists the remaining public checks.
@@ -63,7 +65,7 @@ Open [MLflow model training runs](http://127.0.0.1:5000/#/experiments/1/runs?sta
 
 ## Local verification and credits
 
-Run `.venv\Scripts\python.exe -m pytest -q` from the project root. The [workflow](.github/workflows/ci.yml) runs pytest on pushes and pull requests. Remote CI and public URLs are pending.
+Run `.venv\Scripts\python.exe -m pytest -q` from the project root. The [workflow](.github/workflows/ci.yml) runs pytest on pushes and pull requests. See the [GitHub Actions runs](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml) for the latest test results. Public hosting is pending.
 
 The project uses pandas, scikit-learn, XGBoost, joblib, MLflow, FastAPI, Pydantic, Uvicorn, Streamlit, Altair, Requests and pytest. The original project supplied the model, schema, training logic and Retention Workspace design. OpenAI Codex assisted with interface revisions, verification and review materials. No third-party tutorial code was copied in this revision.
 
