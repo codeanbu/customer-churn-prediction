@@ -1,0 +1,27 @@
+# Local readiness and handoff
+
+The [Customer Churn Prediction System project statement](https://docs.google.com/document/d/1rwubdjpiG43OkStc1WYICHRu-o5E-19azU7Haa-YIlI/edit?usp=sharing) and the 20 December assignment email set the scope. The deadline is 28 December 2026. This is an individual review. Be ready to explain each decision and identify any outside assistance.
+
+## Local checks
+
+| Requirement | Local evidence |
+|---|---|
+| IBM sample, cleaning and EDA | 7,043 unique accounts, 21 columns, 11 blank totals on zero tenure. [EDA](../notebooks/01_data_cleaning_and_eda.ipynb) ran independently with contract, tenure, payment, security and support plots plus five findings. |
+| Split and feature engineering | Seed 42, stratified 4,930 / 1,056 / 1,057. The shared preprocessing pipeline computes tenure group, add-on count and monthly spend, excludes ID and target, then imputes, scales and encodes. |
+| Training and validation | [Training](../notebooks/02_training_and_evaluation.ipynb) ran separately with class weights, three families, five stratified folds and four randomized candidates per tuned family. Validation AP selected XGBoost. Validation F1 selected the threshold before testing. |
+| Experiment tracking | Six finished runs in the archived evidence. An independent rerun also completed all six runs with new IDs. [Screenshot](mlflow_runs.png) and [run IDs, parameters, metrics and model hashes](mlflow_runs.csv). The MLflow assistant configuration endpoint returned 500 during startup. The runs view and search worked. |
+| Saved model and report | All three recreated artifacts matched the original bytes. [Report](model_report.md) compares three models and includes curves, matrix, cutoffs and ten drivers. |
+| Serving and logs | Health, docs, both scoring routes, negative tenure and overflowing charges (422) and structured timestamp, inputs, outputs and latency checked. |
+| UI | Verified both examples, sort, filter, full download with original order and IDs, driver chart and narrower layout. The full download retained both accounts after filtering to one visible row. |
+| Tests and dependencies | All 11 pytest cases passed on Python 3.11, including overflow charges, duplicate headers and incorrect row lengths. Pinned Altair directly. Existing environment passed pip check. |
+| Packaging | Verified one local image, two Linux containers, hostname routing and 11 passing tests inside the API container. |
+| Documentation | [Setup and usage](../README.md), [architecture](architecture.md), [case study](case_study.pdf), [presentation](../presentation/Telecom_Churn.pptx) and [script](../presentation/demo.md) prepared. No application database is needed. Training creates the tracking database. |
+
+## Remaining steps in order
+
+- [x] **Docker** — Verified the build, both containers, /health, /docs, sample scores, full CSV export and drivers. See the [local commands](../README.md#run-locally-with-docker).
+- [ ] **GitHub** — Confirm the destination and dataset redistribution terms. Review the staged files, confirm the dataset retrieval instructions and publish only with approval.
+- [ ] **CI** — Confirm the actual push run passes on Python 3.11. Resolve any runner issues and add the real repository workflow badge to the README. Verify the badge and README links on GitHub.
+- [ ] **Free hosting** — Publish the API and UI on Hugging Face Spaces or Render using the same artifact version. Set CHURN_API_URL to the HTTPS API origin. Verify public /health, /docs, valid and invalid predictions, batch export and chart. Use demo data, restrict log access and check service logs.
+- [ ] **Demo** — Record 3–5 minutes on the public services using the script. Verify audio, readability, runtime and link access in a signed-out browser.
+- [ ] **Submission** — Check all links and credits. Submit repository, live app, API docs, video and case study by 28 December 2026. Include the PPT, report, architecture, experiment evidence, source and setup instructions. Prepare to explain the system on Demo Day.

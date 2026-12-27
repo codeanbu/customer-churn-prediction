@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!sample.csv
+!streamlit_app.py
+!.streamlit/config.toml
+!src/
+!src/*.py
+!artifacts/
+!artifacts/churn_pipeline.joblib
+!artifacts/model_settings.json
+!artifacts/feature_importance.csv

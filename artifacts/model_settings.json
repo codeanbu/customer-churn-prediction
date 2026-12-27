@@ -1,0 +1,6 @@
+{
+  "model_name": "XGBoost - tuned",
+  "decision_threshold": 0.5606227517127991,
+  "medium_cutoff": 0.5606227517127991,
+  "high_cutoff": 0.7803113758563995
+}
