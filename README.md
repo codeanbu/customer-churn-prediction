@@ -12,6 +12,8 @@ Based on the [Customer Churn Prediction System project statement](https://docs.g
 
 Both services run on [Render Free](https://render.com/docs/free) and can sleep independently after 15 minutes of inactivity. Open API health first and wait for `ok`. If the app is waking up, allow about a minute before retrying.
 
+The [API base URL](https://codeanbu-churn-api.onrender.com/) redirects to the interactive Swagger documentation at `/docs`.
+
 Use the two demo accounts only. The API logs submitted account fields and predictions. In **Portfolio**, upload the sample CSV and select **Score portfolio**. Expect 9945-PSVIP at 1.47% (Low, No) and 2325-NBPZG at 72.35% (Medium, Yes).
 
 ## Run on Windows

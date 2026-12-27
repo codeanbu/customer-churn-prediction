@@ -16,14 +16,26 @@ from src.preprocessing import add_features
 project_root = Path(__file__).resolve().parents[1]
 
 
-def post(path, **kwargs):
+def request(method, path, **kwargs):
     """Send a request directly to FastAPI without starting a server."""
     async def send():
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as api:
-            return await api.post(path, **kwargs)
+            return await api.request(method, path, **kwargs)
 
     return asyncio.run(send())
+
+
+def post(path, **kwargs):
+    return request("POST", path, **kwargs)
+
+
+def test_root_opens_swagger():
+    response = request("GET", "/", follow_redirects=True)
+    assert response.history[0].status_code == 307
+    assert response.url.path == "/docs"
+    assert response.status_code == 200
+    assert "Swagger UI" in response.text
 
 
 @pytest.fixture

@@ -6,7 +6,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import Field
 
 from src.predict import predict_customers
@@ -45,6 +45,11 @@ def score_and_log(customers):
     }
     logger.info("Prediction request %s", json.dumps(log_entry))
     return results
+
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def open_docs():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
