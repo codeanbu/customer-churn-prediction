@@ -17,3 +17,6 @@ secrets.*
 .local/
 reproduction/
 data/raw/*.csv
+
+# Keep local screen recordings out of the public repository.
+*.mp4

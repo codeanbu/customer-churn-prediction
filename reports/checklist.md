@@ -13,15 +13,15 @@ The [Customer Churn Prediction System project statement](https://docs.google.com
 | Saved model and report | All three recreated artifacts matched the original bytes. [Report](model_report.md) compares three models and includes curves, matrix, cutoffs and ten drivers. |
 | Serving and logs | Health, docs, both scoring routes, negative tenure and overflowing charges (422) and structured timestamp, inputs, outputs and latency checked. |
 | UI | Verified both examples, sort, filter, full download with original order and IDs, driver chart and narrower layout. The full download retained both accounts after filtering to one visible row. |
-| Tests and dependencies | All 11 pytest cases passed on Python 3.11, including overflow charges, duplicate headers and incorrect row lengths. Pinned Altair directly. Existing environment passed pip check. |
-| Packaging | Verified one local image, two Linux containers, hostname routing and 11 passing tests inside the API container. |
+| Tests and dependencies | All 12 pytest cases passed on Python 3.11, including the Swagger redirect, overflow charges, duplicate headers and incorrect row lengths. Pinned Altair directly. Existing environment passed pip check. |
+| Packaging | Verified one local image, two Linux containers, hostname routing and 12 passing tests inside the API container. |
 | Documentation | [Setup and usage](../README.md), [architecture](architecture.md), [case study](case_study.pdf), [presentation](../presentation/Telecom_Churn.pptx) and [script](../presentation/demo.md) prepared. No application database is needed. Training creates the tracking database. |
 
-## Remaining steps in order
+## Delivery checklist
 
 - [x] **Docker** — Verified the build, both containers, /health, /docs, sample scores, full CSV export and drivers. See the [local commands](../README.md#run-locally-with-docker).
 - [x] **GitHub** - Published the [repository](https://github.com/codeanbu/customer-churn-prediction) with the saved model and sample CSV. The README explains how to obtain the full dataset.
-- [x] **CI** - [Python 3.11 tests passed on GitHub Actions](https://github.com/codeanbu/customer-churn-prediction/actions/runs/52085612412). The README badge tracks the main branch.
+- [x] **CI** - [Python 3.11 tests passed on GitHub Actions](https://github.com/codeanbu/customer-churn-prediction/actions/runs/52088047149). The [latest workflow runs](https://github.com/codeanbu/customer-churn-prediction/actions/workflows/ci.yml?query=branch%3Amain) and README badge track the main branch.
 - [x] **Free hosting** - [Streamlit](https://codeanbu-churn.onrender.com) and [FastAPI docs](https://codeanbu-churn-api.onrender.com/docs) on Render Free. Verified health, sample predictions, input rejection, CSV export, drivers and request logs.
 - [ ] **Demo** — Record 3–5 minutes on the public services using the script. Verify audio, readability, runtime and link access in a signed-out browser.
 - [ ] **Submission** — Check all links and credits. Submit repository, live app, API docs, video and case study by 28 December 2026. Include the PPT, report, architecture, experiment evidence, source and setup instructions. Prepare to explain the system on Demo Day.
